@@ -1,0 +1,28 @@
+name: Build Texture Pack Zip
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create texture pack zip
+        run: |
+          zip -r My-TexturePack.zip . \
+            -x ".git/*" \
+            -x ".github/*" \
+            -x "My-TexturePack.zip"
+
+      - name: Upload zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: My-TexturePack
+          path: My-TexturePack.zip
+          
